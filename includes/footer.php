@@ -27,6 +27,7 @@
                     <ul class="fn-links">
                         <li><a href="<?php echo $base_url; ?>pages/blog.php">Blogs</a></li>
                         <li><a href="#">Careers</a></li>
+                        <li><a href="<?php echo $base_url; ?>pages/terms.php">Terms & Conditions</a></li>
                         <li><a href="<?php echo $base_url; ?>pages/privacy.php">Privacy Policy</a></li>
                         <li><a href="<?php echo $base_url; ?>pages/faqs.php">FAQs</a></li>
                     </ul>
@@ -36,28 +37,28 @@
                 <div class="fn-col fn-contact-col">
                     <div class="fn-contact-top">
                         <div class="fn-contact-item">
-                            <i class="fa-brands fa-whatsapp"></i>
+                            <i class="fa-brands fa-whatsapp" style="margin-top:2px;"></i>
                             <div>
-                                <a href="tel:+923330666167">+92 333<br>0666167</a>
+                                <a href="tel:+923342076069" style="display:block; margin-bottom:0.3rem; white-space:nowrap;">+923342076069</a>
+                                <a href="tel:+923140210109" style="display:block; white-space:nowrap;">+92-314-0210109</a>
                             </div>
                         </div>
                         <div class="fn-contact-item">
                             <i class="fa-regular fa-envelope"></i>
                             <div>
-                                <a href="mailto:info@kdmagency.com">info@kdmagency.com</a>
+                                <a href="mailto:hello@noiseus.com">hello@noiseus.com</a>
                             </div>
                         </div>
                     </div>
                     <h3 class="fn-heading mt-2">Address</h3>
                     <p class="fn-address">
-                        Suite No. 4001, 4th Floor, Parveen Building, D-7,<br>
-                        Shaheed-e-Millat Road, Bangalore Town, Block A,<br>
-                        Karachi 75350, Sindh, Pakistan.
+                        Office # 11, 2nd Floor, Golden Tower,<br>
+                        DHA Phase-I, Karachi.
                     </p>
                     <div class="fn-socials">
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61570973663648" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/noiseus.official/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/noiseus/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
@@ -69,7 +70,7 @@
         </div>
         
         <!-- Floating Buttons -->
-        <a href="https://wa.me/923330666167" class="float-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://wa.me/923342076069" class="float-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
         <button class="float-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
     </footer>
 

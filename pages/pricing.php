@@ -47,7 +47,7 @@
                 
                 while($plan = mysqli_fetch_assoc($plans_res)){
                     $is_pop = $plan['is_popular'] == 1 ? 'popular' : '';
-                    $badge = !empty($plan['badge']) ? "<div class='pc-badge'>".htmlspecialchars($plan['badge'])."</div>" : "";
+                    $badge = !empty($plan['badge']) ? "<div class='pc-badge'>".$plan['badge']."</div>" : "";
                     $btn_act = $plan['is_popular'] == 1 ? 'active-btn' : '';
                     
                     echo "

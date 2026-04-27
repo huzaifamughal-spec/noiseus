@@ -16,7 +16,12 @@
         <div class="blog-grid">
             <?php
             // Pull dynamically from the database
-            $res = @mysqli_query($conn, "SELECT * FROM blogs ORDER BY id DESC");
+            $res = false;
+            try {
+                $res = @mysqli_query($conn, "SELECT * FROM blogs ORDER BY id DESC");
+            } catch (Exception $e) {
+                // Ignore exception, fallback will trigger
+            }
             if($res && mysqli_num_rows($res) > 0){
                 while($row = mysqli_fetch_assoc($res)){
                     $img = htmlspecialchars($row['image_url']);
@@ -39,7 +44,7 @@
                             </div>
                             <h2>$title</h2>
                             <p>$excerpt</p>
-                            <a href='#' class='read-more'>Read Full Article <i class='fa-solid fa-arrow-right'></i></a>
+                            <a href='blog_post.php?id=".$row['id']."' class='read-more'>Read Full Article <i class='fa-solid fa-arrow-right'></i></a>
                         </div>
                     </article>";
                 }

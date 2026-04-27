@@ -20,7 +20,12 @@
             <?php
             // Extract unique categories for filters
             $cats = [];
-            $res = @mysqli_query($conn, "SELECT DISTINCT category FROM portfolio");
+            $res = false;
+            try {
+                $res = @mysqli_query($conn, "SELECT DISTINCT category FROM portfolio");
+            } catch (Exception $e) {
+                // Ignore exception, fallback will trigger
+            }
             if($res && mysqli_num_rows($res)>0){
                 while($c = mysqli_fetch_assoc($res)){
                     $catCode = strtolower(str_replace(' ', '-', $c['category']));
@@ -35,7 +40,12 @@
         
         <div class="port-grid">
             <?php
-            $res = @mysqli_query($conn, "SELECT * FROM portfolio ORDER BY id DESC");
+            $res = false;
+            try {
+                $res = @mysqli_query($conn, "SELECT * FROM portfolio ORDER BY id DESC");
+            } catch (Exception $e) {
+                // Ignore exception, fallback will trigger
+            }
             if($res && mysqli_num_rows($res)>0){
                 while($row = mysqli_fetch_assoc($res)){
                     $catCode = strtolower(str_replace(' ', '-', $row['category']));
@@ -44,11 +54,11 @@
                     $img = htmlspecialchars($row['image_url']);
                     
                     echo "
-                    <div class='port-item' data-category='$catCode'>
+                    <div class='port-item' data-category='$catCode' onclick=\"window.location.href='case_study.php?id=".$row['id']."';\" style='cursor:pointer;'>
                         <div class='port-img-wrap'>
                             <img src='$img' alt='$title' onerror=\"this.src='https://via.placeholder.com/1000x800';\">
                             <div class='port-overlay'>
-                                <a href='#' class='view-btn'><i class='fa-solid fa-arrow-right'></i> View Case Study</a>
+                                <a href='case_study.php?id=".$row['id']."' class='view-btn'><i class='fa-solid fa-arrow-right'></i> View Case Study</a>
                             </div>
                         </div>
                         <div class='port-info'>

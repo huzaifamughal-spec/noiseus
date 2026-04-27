@@ -535,7 +535,7 @@ h1, h2, h3, h4, .logo-text {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.4rem;
 }
 
@@ -603,25 +603,28 @@ h1, h2, h3, h4, .logo-text {
 .srv-content {
     position: relative;
     z-index: 2;
-    padding: 1.6rem;
+    padding: 3.5rem 2rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
 }
 
 .service-icon {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     background: linear-gradient(135deg, rgba(112, 0, 255, 0.1), rgba(0, 213, 255, 0.1));
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 13px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.6rem;
     color: var(--accent-cyan);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.4rem;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
@@ -635,8 +638,8 @@ h1, h2, h3, h4, .logo-text {
 }
 
 .service-card h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.6rem;
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
     color: #ffffff;
     font-weight: 700;
     transition: color 0.3s ease;
@@ -645,9 +648,8 @@ h1, h2, h3, h4, .logo-text {
 
 .service-card p {
     color: #94a3b8;
-    font-size: 0.88rem;
-    margin-bottom: 1.2rem;
-    flex-grow: 1;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
     line-height: 1.6;
 }
 
@@ -655,7 +657,7 @@ h1, h2, h3, h4, .logo-text {
     color: #a0aec0;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.78rem;
+    font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     display: inline-flex;
@@ -902,6 +904,77 @@ h1, h2, h3, h4, .logo-text {
 
 .about-cta:hover i {
     transform: translateX(5px);
+}
+
+/* ============================================
+   Clients Slider Marquee
+   ============================================ */
+.clients-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.clients-slider::before,
+.clients-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 15%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.clients-slider::before {
+    left: 0;
+    background: linear-gradient(to right, #050810 0%, transparent 100%);
+}
+.clients-slider::after {
+    right: 0;
+    background: linear-gradient(to left, #050810 0%, transparent 100%);
+}
+
+.clients-track {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    animation: scroll 25s linear infinite;
+}
+
+.clients-track:hover {
+    animation-play-state: paused;
+}
+
+.client-slide {
+    width: 180px;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 10px;
+    margin: 0 1rem;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.client-slide img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* Blends slight grey backgrounds into the white card seamlessly */
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-slide:hover img {
+    transform: scale(1.1);
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-212px * 9)); } /* width(180) + margins(32) = 212 * 9 */
 }
 
 /* About responsive */
@@ -1819,7 +1892,7 @@ h1, h2, h3, h4, .logo-text {
     width: 1000px; height: 1000px;
     background: 
         radial-gradient(circle at 30% 50%, rgba(0, 213, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 70% 50%, rgba(219, 39, 119, 0.15) 0%, transparent 50%);
+        radial-gradient(circle at 70% 50%, rgba(112, 0, 255, 0.15) 0%, transparent 50%);
     pointer-events: none;
     z-index: 1;
     animation: pulsePricingHead 8s infinite alternate ease-in-out;
@@ -1850,12 +1923,12 @@ h1, h2, h3, h4, .logo-text {
     justify-content: center;
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, #a855f7, #db2777); 
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); 
     border-radius: 50%;
     font-size: 2.2rem;
     color: #fff;
     transform: rotate(45deg);
-    box-shadow: 0 10px 30px rgba(219, 39, 119, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 213, 255, 0.4);
 }
 
 .pricing-hero-desc {
@@ -1913,10 +1986,10 @@ h1, h2, h3, h4, .logo-text {
 }
 
 .pt-tab.active {
-    background: #db2777; /* Deep pink from the image */
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 8px 15px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 8px 15px rgba(0, 213, 255, 0.25);
 }
 
 /* Tabs Content */
@@ -1961,8 +2034,8 @@ h1, h2, h3, h4, .logo-text {
 }
 
 .pricing-card.popular {
-    border: 2px solid #db2777;
-    box-shadow: 0 25px 60px rgba(219, 39, 119, 0.1);
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 0 25px 60px rgba(0, 213, 255, 0.15);
 }
 
 .pc-badge {
@@ -1970,7 +2043,7 @@ h1, h2, h3, h4, .logo-text {
     top: -15px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #f43f5e, #db2777);
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
     color: #fff;
     padding: 0.5rem 1.5rem;
     border-radius: 50px;
@@ -1978,7 +2051,11 @@ h1, h2, h3, h4, .logo-text {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    box-shadow: 0 10px 20px rgba(219, 39, 119, 0.3);
+    box-shadow: 0 10px 20px rgba(0, 213, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
 }
 
 .pc-head {
@@ -1999,14 +2076,22 @@ h1, h2, h3, h4, .logo-text {
     font-size: 3.5rem;
     font-weight: 900;
     color: #0f172a;
-    line-height: 1;
+    line-height: 1.1;
     margin-bottom: 1rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
 
 .pc-price span {
     font-size: 1rem;
     color: #64748b;
     font-weight: 500;
+    white-space: nowrap;
+    margin-left: 0.3rem;
+    align-self: flex-end;
+    padding-bottom: 0.3rem;
 }
 
 .pc-head p {
@@ -2058,15 +2143,15 @@ h1, h2, h3, h4, .logo-text {
 }
 
 .pc-btn.active-btn {
-    background: linear-gradient(135deg, #a855f7, #db2777);
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
     color: #fff;
     border: none;
-    box-shadow: 0 10px 25px rgba(219, 39, 119, 0.3);
+    box-shadow: 0 10px 25px rgba(0, 213, 255, 0.3);
 }
 
 .pc-btn.active-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(219, 39, 119, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 213, 255, 0.4);
     color: #fff;
 }
 

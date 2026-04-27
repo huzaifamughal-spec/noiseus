@@ -5,7 +5,22 @@
 require_once __DIR__ . '/db.php';
 
 // Base URL for linking assets securely
-$base_url = "http://localhost/Noiseus/";
+// Dynamic Base URL detection
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http";
+$host = $_SERVER['HTTP_HOST'];
+// Get the directory containing the project (handles localhost/Noiseus/ or live domain)
+$script_name = $_SERVER['SCRIPT_NAME'];
+$dir = str_replace('\\', '/', dirname($script_name));
+// Ensure it ends with a slash and handle root directory
+if($dir !== '/') $dir .= '/';
+// Specific override if needed, otherwise dynamic:
+$base_url = "$protocol://$host" . $dir;
+
+// If you are in a subdirectory like /pages/, we need to go up one level for the base URL
+if (strpos($_SERVER['PHP_SELF'], '/pages/') !== false || strpos($_SERVER['PHP_SELF'], '/admin/') !== false) {
+    $base_url = "$protocol://$host" . str_replace(['/pages/', '/admin/'], '/', $dir);
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,8 +29,7 @@ $base_url = "http://localhost/Noiseus/";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noiseus | Performance Marketing & Design Agency</title>
     
-    <!-- Meta Descriptions for SEO -->
-    <meta name="description" content="Noiseus is a cutting-edge digital marketing agency specializing in Performance Marketing, AI Video Creation, and modern SEO/GEO strategies.">
+    <meta name="description" content="Noiseus is a cutting-edge digital marketing agency specializing in Performance Marketing, Website Design, and modern SEO/GEO strategies.">
     
     <!-- Modern Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,14 +61,11 @@ $base_url = "http://localhost/Noiseus/";
                     <span class="dropbtn">Expertise <i class="fa-solid fa-chevron-down" style="font-size: 0.8em; margin-left:5px;"></i></span>
                     <div class="dropdown-content">
                         <?php
-                        // Maps slugs to specific icons
                         $nav_icons = [
                             'social-media-management' => 'fa-hashtag',
                             'performance-marketing' => 'fa-bullseye',
-                            'ai-video-creation' => 'fa-video',
                             'website-design-development' => 'fa-code',
-                            'seo-aeo-geo' => 'fa-magnifying-glass',
-                            'content-creation' => 'fa-pen-nib'
+                            'seo-aeo-geo' => 'fa-magnifying-glass'
                         ];
 
                         // Dynamically pull top 5 services from DB

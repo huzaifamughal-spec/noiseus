@@ -22,19 +22,15 @@
         $icons = [
             'social-media-management' => 'fa-hashtag',
             'performance-marketing' => 'fa-chart-line',
-            'ai-video-creation' => 'fa-video',
             'website-design-development' => 'fa-code',
-            'seo-aeo-geo' => 'fa-magnifying-glass',
-            'content-creation' => 'fa-pen-nib'
+            'seo-aeo-geo' => 'fa-magnifying-glass'
         ];
 
         $images = [
-            'social-media-management' => 'https://images.unsplash.com/photo-1611162616305-c69b3037483e?q=80&w=1000&auto=format&fit=crop',
+            'social-media-management' => '../assets/images/smm-bg.png',
             'performance-marketing' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop',
-            'ai-video-creation' => 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=1000&auto=format&fit=crop',
             'website-design-development' => 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop',
-            'seo-aeo-geo' => 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop',
-            'content-creation' => 'https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=1000&auto=format&fit=crop'
+            'seo-aeo-geo' => 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop'
         ];
 
         $counter = 0;

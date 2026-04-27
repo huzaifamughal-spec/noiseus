@@ -1,4 +1,5 @@
 <?php
+ob_start();
 session_start();
 // Check if running directly to set path to db
 $db_path = dirname(__DIR__, 2) . '/includes/db.php';
@@ -31,6 +32,8 @@ if(!isset($_SESSION['admin_logged_in']) && $current_page != 'login.php'){
         <i class="fa-solid fa-code"></i> NOISEUS DB
     </div>
     <div class="nav-menu">
+        <a href="../index.php" target="_blank" class="nav-link" style="color:var(--accent-cyan); border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 1rem; padding-bottom: 1.5rem;"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+        
         <a href="index.php" class="nav-link <?php echo $current_page == 'index.php' ? 'active' : ''; ?>"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</a>
         
         <a href="messages.php" class="nav-link <?php echo $current_page == 'messages.php' ? 'active' : ''; ?>"><i class="fa-solid fa-inbox"></i> Form Submissions</a>

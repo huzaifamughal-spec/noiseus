@@ -70,14 +70,15 @@ require_once '../includes/header.php';
                     <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="ci-text">
                         <h4>Call Us</h4>
-                        <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        <a href="tel:+923342076069" style="display:block; margin-bottom:0.2rem; white-space:nowrap;">+923342076069</a>
+                        <a href="tel:+923140210109" style="display:block; white-space:nowrap;">+92-314-0210109</a>
                     </div>
                 </div>
                 <div class="ci-item">
                     <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div class="ci-text">
                         <h4>Global Headquarters</h4>
-                        <p>128 Tech Avenue, Innovation District<br>New York, NY 10001</p>
+                        <p>Office # 11, 2nd Floor, Golden Tower<br>DHA Phase-I, Karachi.</p>
                     </div>
                 </div>
             </div>
@@ -85,8 +86,8 @@ require_once '../includes/header.php';
             <div class="ci-socials">
                 <p>Follow our journey:</p>
                 <div class="ci-social-links">
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/company/noiseus/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/noiseus.official/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
                     <a href="#"><i class="fa-brands fa-twitter"></i></a>
                     <a href="#"><i class="fa-brands fa-youtube"></i></a>
                 </div>
@@ -141,10 +142,8 @@ require_once '../includes/header.php';
                                 <option value="" disabled selected>Select a Service...</option>
                                 <option value="Performance Marketing">Performance Marketing</option>
                                 <option value="Social Media Management">Social Media Management</option>
-                                <option value="AI Video Creation">AI Video Creation</option>
                                 <option value="Website Design & Development">Website Design & Development</option>
                                 <option value="SEO/AEO/GEO">SEO / AEO / GEO</option>
-                                <option value="Content Creation">Content Creation</option>
                                 <option value="Other">Other / General Inquiry</option>
                             </select>
                         </div>

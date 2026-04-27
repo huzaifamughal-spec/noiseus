@@ -1,4 +1,4 @@
-<?php require_once 'includes/admin_header.php'; 
+<?php require_once 'includes/admin_header.php'; require_once 'includes/image_picker.php';
 
 // Check if services table exists, if not create it
 mysqli_query($conn, "CREATE TABLE IF NOT EXISTS services (
@@ -85,8 +85,34 @@ if($edit_id > 0){
                     <input type="text" name="icon_class" class="form-control" value="<?php echo htmlspecialchars($edit_data['icon_class']); ?>" placeholder="e.g. fa-code">
                 </div>
                 <div class="form-group" style="flex:1;">
-                    <label>Image URL</label>
-                    <input type="text" name="image_url" class="form-control" value="<?php echo htmlspecialchars($edit_data['image_url']); ?>" placeholder="https:// images.unsplash.com/...">
+                    <label>Service Image</label>
+                    <input type="hidden" name="image_url" value="<?php echo htmlspecialchars($edit_data['image_url']); ?>">
+                    <div class="img-picker-wrap" id="svcImgPicker">
+                        <div class="img-picker-tabs">
+                            <div class="img-picker-tab active" data-tab="url">🔗 Paste URL</div>
+                            <div class="img-picker-tab" data-tab="upload">⬆ Upload File</div>
+                        </div>
+                        <div class="img-picker-panel active" data-panel="url">
+                            <input type="text" data-role="url-input" class="form-control" placeholder="https://..." style="margin-top:0.5rem;"
+                                onchange="document.querySelector('[name=image_url]').value=this.value;">
+                        </div>
+                        <div class="img-picker-panel" data-panel="upload">
+                            <div class="img-drop-zone" data-role="drop-zone">
+                                <input type="file" data-role="file-input" accept="image/jpeg,image/png,image/webp,image/gif">
+                                <div class="img-drop-zone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <p>Drag & drop or <span>browse</span></p>
+                                <p style="font-size:0.78rem;margin-top:0.3rem;">JPG, PNG, WebP · Max 5 MB</p>
+                            </div>
+                            <div class="img-upload-progress" data-role="progress"><div class="spinner"></div> Uploading…</div>
+                        </div>
+                        <div class="img-preview-box" data-role="preview-box">
+                            <img data-role="preview-img" src="" alt="">
+                            <div class="img-preview-info"><p data-role="preview-txt"></p></div>
+                            <button type="button" class="img-clear-btn" data-role="clear-btn">✕ Remove</button>
+                        </div>
+                        <p class="img-error-msg" data-role="err-msg"></p>
+                    </div>
+                    <script>initImagePicker({ wrapperId:'svcImgPicker', hiddenName:'image_url', uploadUrl:'upload_image.php' });</script>
                 </div>
             </div>
 
